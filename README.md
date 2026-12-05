@@ -1,5 +1,6 @@
 # C++ Matrix-Based Text Encoder
 
+[![C++ CI](https://github.com/cavusogluercument/cpp-matrix-text-encoder/actions/workflows/ci.yml/badge.svg)](https://github.com/cavusogluercument/cpp-matrix-text-encoder/actions/workflows/ci.yml)
 ![C++](https://img.shields.io/badge/C%2B%2B-17-00599C)
 ![Build](https://img.shields.io/badge/Build-GNU%20Make-orange)
 ![License](https://img.shields.io/badge/License-MIT-green)
