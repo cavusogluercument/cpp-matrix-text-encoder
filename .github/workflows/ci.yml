@@ -1,0 +1,69 @@
+
+name: C++ CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    name: Build and Test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - ubuntu-latest
+          - windows-latest
+          - macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check compiler version
+        run: g++ --version
+
+      - name: Build on Linux and macOS
+        if: runner.os != 'Windows'
+        run: make
+
+      - name: Build on Windows
+        if: runner.os == 'Windows'
+        run: >
+          g++ -std=c++17 -Wall -Wextra -Wpedantic -O2
+          src/text_encoder.cpp -o text_encoder.exe
+
+      - name: Run automated functional tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Run example on Linux and macOS
+        if: runner.os != 'Windows'
+        run: ./text_encoder examples/input.txt
+
+      - name: Run example on Windows
+        if: runner.os == 'Windows'
+        run: .\text_encoder.exe examples/input.txt
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: text-encoder-${{ matrix.os }}
+          path: |
+            text_encoder
+            text_encoder.exe
+          if-no-files-found: error
+          retention-days: 14
