@@ -1,0 +1,42 @@
+
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "build",
+            "type": "process",
+            "command": "g++",
+            "args": [
+                "-std=c++17",
+                "-Wall",
+                "-Wextra",
+                "-Wpedantic",
+                "-g",
+                "${workspaceFolder}/src/text_encoder.cpp",
+                "-o",
+                "${workspaceFolder}/text_encoder"
+            ],
+            "windows": {
+                "args": [
+                    "-std=c++17",
+                    "-Wall",
+                    "-Wextra",
+                    "-Wpedantic",
+                    "-g",
+                    "${workspaceFolder}/src/text_encoder.cpp",
+                    "-o",
+                    "${workspaceFolder}/text_encoder.exe"
+                ]
+            },
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": ["$gcc"],
+            "detail": "Build C++17 Matrix-Based Text Encoder"
+        }
+    ]
+}
